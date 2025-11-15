@@ -1,0 +1,37 @@
+<div class="toolbar">
+  <button (click)="addNode('start')">Start</button>
+  <button (click)="addNode('process')">Process</button>
+  <button (click)="addNode('decision')">Decision</button>
+  <button (click)="addNode('end')">End</button>
+  <button (click)="save()">Save</button>
+  <button (click)="load()">Load</button>
+</div>
+
+<div #canvas class="canvas"
+     (mousedown)="canvasMouseDown($event)">
+  <!-- SVG for connections -->
+  <svg class="connections">
+    <line *ngFor="let link of links"
+          [attr.x1]="link.from.x + 50"
+          [attr.y1]="link.from.y + 25"
+          [attr.x2]="link.to.x + 50"
+          [attr.y2]="link.to.y + 25"
+          stroke="black" stroke-width="2" />
+  </svg>
+
+  <div *ngFor="let node of nodes"
+     class="node"
+     [ngClass]="node.type"
+     [style.left.px]="node.x"
+     [style.top.px]="node.y"
+     (mousedown)="startDrag($event, node)">
+
+  {{ node.label }}
+  
+  <!-- connect button -->
+  <button class="connect-btn"
+          (click)="handleConnect(node, $event)">
+    +
+  </button>
+</div>
+</div>
